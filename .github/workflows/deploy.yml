@@ -1,0 +1,12 @@
+name: deploy
+on:
+  push:
+    branches: [live]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: echo "DEPLOYING live, key present $([ -n "$DEPLOY_KEY" ] && echo yes || echo no), files" *
